@@ -3,8 +3,7 @@
 const WORK_SECONDS = 30;
 const REST_SECONDS = 10;
 // Exercises done one side at a time (marked with `side`) get a short
-// break at the halfway mark to change position.
-const SWITCH_SECONDS = 3;
+// break at the halfway mark to change position, `switchSeconds` long.
 
 const EXERCISES = [
   { name: "Jumping jacks", image: "01-jumping-jacks.svg", hint: "Arms up, legs out, keep a steady rhythm" },
@@ -16,9 +15,9 @@ const EXERCISES = [
   { name: "Triceps dips on a chair", image: "07-triceps-dip.svg", hint: "Elbows point back, lower slowly" },
   { name: "Plank", image: "08-plank.svg", hint: "Forearms down, body in one straight line" },
   { name: "High knees, running in place", image: "09-high-knees.svg", hint: "Knees up to hip height, pump your arms" },
-  { name: "Lunges", image: "10-lunge.svg", hint: "Front knee over the ankle, back knee towards the floor", side: "leg" },
+  { name: "Lunges", image: "10-lunge.svg", hint: "Front knee over the ankle, back knee towards the floor", side: "leg", switchSeconds: 5 },
   { name: "Push-ups with rotation", image: "11-push-up-rotation.svg", hint: "After each push-up, rotate and reach to the sky" },
-  { name: "Side plank", image: "12-side-plank.svg", hint: "Hips up, body in one straight line", side: "side" },
+  { name: "Side plank", image: "12-side-plank.svg", hint: "Hips up, body in one straight line", side: "side", switchSeconds: 10 },
 ];
 
 // Build the timeline: work, rest, work, rest, ..., work. A one-sided
@@ -28,7 +27,7 @@ EXERCISES.forEach((exercise, i) => {
   if (exercise.side) {
     const half = WORK_SECONDS / 2;
     PHASES.push({ type: "work", index: i, seconds: half, part: 1 });
-    PHASES.push({ type: "switch", index: i, seconds: SWITCH_SECONDS });
+    PHASES.push({ type: "switch", index: i, seconds: exercise.switchSeconds });
     PHASES.push({ type: "work", index: i, seconds: half, part: 2 });
   } else {
     PHASES.push({ type: "work", index: i, seconds: WORK_SECONDS });
